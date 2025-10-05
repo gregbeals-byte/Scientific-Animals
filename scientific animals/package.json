@@ -1,0 +1,9 @@
+{
+  "name": "scientific-animals",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "rss-parser": "^3.13.0",
+    "node-fetch": "^3.3.2"
+  }
+}

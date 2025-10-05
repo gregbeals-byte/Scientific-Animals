@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Animals - Discover the Wonders of Wildlife</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f1f8e9 100%);
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c5f2d 0%, #1e88e5 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "🦁";
+            font-size: 2.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 10px 15px;
+            border-radius: 20px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hero {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.9) 1px, transparent 1px),
+                radial-gradient(circle at 60% 70%, rgba(255,255,255,0.7) 1px, transparent 1px),
+                radial-gradient(circle at 80% 10%, rgba(255,255,255,1) 2px, transparent 2px),
+                radial-gradient(circle at 30% 80%, rgba(255,255,255,0.8) 1px, transparent 1px),
+                radial-gradient(circle at 90% 50%, rgba(255,255,255,0.6) 1px, transparent 1px),
+                radial-gradient(circle at 10% 60%, rgba(255,255,255,0.9) 1px, transparent 1px),
+                radial-gradient(circle at 70% 20%, rgba(255,255,255,0.7) 1px, transparent 1px),
+                radial-gradient(circle at 40% 90%, rgba(255,255,255,1) 1px, transparent 1px),
+                radial-gradient(circle at 15% 15%, rgba(255,255,255,0.8) 1px, transparent 1px),
+                radial-gradient(circle at 85% 80%, rgba(255,255,255,0.9) 1px, transparent 1px),
+                radial-gradient(ellipse at center, #0a0a1a 0%, #1a1a3a 40%, #2a2a5a 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .earth {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1500px;
+            height: 1500px;
+            background-image: url('earth.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 150px rgba(135, 206, 235, 0.8),
+                0 0 300px rgba(135, 206, 235, 0.5),
+                0 0 500px rgba(135, 206, 235, 0.3);
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 12px rgba(0,0,0,0.9);
+            font-weight: 800;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 45px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 45px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 35px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #42a5f5, #1e88e5);
+            color: white;
+            box-shadow: 0 6px 20px rgba(30, 136, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #66bb6a, #4caf50);
+            color: white;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 25px rgba(30, 136, 229, 0.5);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 12px 25px rgba(76, 175, 80, 0.5);
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #2c5f2d;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border: 2px solid #4CAF50;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2c5f2d;
+        }
+
+        .news-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .topic-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            padding: 10px 20px;
+            border: 2px solid #4CAF50;
+            background: white;
+            color: #4CAF50;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .topic-btn.active,
+        .topic-btn:hover {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #4CAF50;
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-card h3 {
+            color: #2c5f2d;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .news-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .news-link {
+            color: #1e88e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .news-link:hover {
+            text-decoration: underline;
+        }
+
+        .quiz-section {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8ff 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .quiz-option:hover {
+            border-color: #4CAF50;
+            background: #f8f9fa;
+        }
+
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .quiz-score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5f2d;
+            margin-top: 20px;
+        }
+
+        .mini-games {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .game-card {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f1f8e9 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .game-card:hover {
+            border-color: #4CAF50;
+            transform: translateY(-5px);
+        }
+
+        .game-card h3 {
+            color: #2c5f2d;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .game-area {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 200px;
+            border: 2px dashed #ddd;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: #4CAF50;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: #333;
+            border: 2px solid #4CAF50;
+        }
+
+        .memory-card.matched {
+            background: #81C784;
+            cursor: default;
+        }
+
+        .quiz-btn, .game-btn {
+            background: linear-gradient(45deg, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .quiz-btn:hover, .game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .drag-item {
+            background: #e3f2fd;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: grab;
+            border: 2px solid #1e88e5;
+            text-align: center;
+        }
+
+        .drop-zone {
+            background: #f1f8e9;
+            border: 2px dashed #4CAF50;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px;
+            min-height: 60px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .drop-zone.drag-over {
+            background: #c8e6c9;
+            border-style: solid;
+        }
+
+        .ocean-section {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .ocean-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .ocean-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .ocean-card h3 {
+            color: #0277bd;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ocean-stats {
+            background: #ffecb3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9800;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #2c5f2d;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #81C784;
+        }
+
+        .footer-section a {
+            color: #C8E6C9;
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .earth {
+                width: 800px;
+                height: 800px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .topic-filters {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .earth {
+                width: 600px;
+                height: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Scientific Animals</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#news">News</a></li>
+                        <li><a href="#games">Games</a></li>
+                        <li><a href="#quiz">Quiz</a></li>
+                        <li><a href="#ocean">Ocean Conservation</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="earth"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Explore Our Amazing Planet — Learn, Play, and Help</h1>
+                <p>Discover wildlife, explore conservation, and become a nature hero through interactive games and real environmental action!</p>
+                <div class="cta-buttons">
+                    <a href="#news" class="btn btn-primary">Start Exploring</a>
+                    <a href="#games" class="btn btn-secondary">Play Games</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>Why Animals Matter</h2>
+            <div class="features">
+                <a href="ecosystem-balance.html" class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Ecosystem Balance</h3>
+                    <p>Animals help maintain the delicate balance of nature, from pollinating plants to controlling pest populations.</p>
+                    <div style="margin-top: 20px; color: #4CAF50; font-weight: bold;">Click to explore →</div>
+                </a>
+                <a href="scientific-discovery.html" class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Scientific Discovery</h3>
+                    <p>Studying animals leads to amazing discoveries that help us understand life and develop new technologies.</p>
+                    <div style="margin-top: 20px; color: #4CAF50; font-weight: bold;">Click to explore →</div>
+                </a>
+                <a href="conservation-heroes.html" class="feature-card">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Conservation Heroes</h3>
+                    <p>Learn how scientists and kids like you are working together to protect endangered species around the world.</p>
+                    <div style="margin-top: 20px; color: #4CAF50; font-weight: bold;">Click to explore →</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="section">
+        <div class="container">
+            <div class="news-section">
+                <h2>🌿 Latest Environmental News for Young Explorers</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 30px;">
+                    Stay updated with the latest discoveries and conservation efforts around the world!
+                </p>
+                
+                <div class="topic-filters">
+                    <button class="topic-btn active" data-topic="all">🌍 All Topics</button>
+                    <button class="topic-btn" data-topic="oceans">🌊 Oceans</button>
+                    <button class="topic-btn" data-topic="wildlife">🦁 Wildlife</button>
+                    <button class="topic-btn" data-topic="forests">🌲 Forests</button>
+                    <button class="topic-btn" data-topic="climate">🌡️ Climate</button>
+                    <button class="topic-btn" data-topic="education">📚 Education</button>
+                </div>
+
+                <div id="news-container" class="news-grid">
+                    <div class="news-card">
+                        <h3>🔄 Loading latest environmental news...</h3>
+                        <p>Please wait while we fetch the most recent stories about animals, conservation, and environmental science!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="games" class="section">
+        <div class="container">
+            <div class="mini-games">
+                <h2>🎮 Educational Animal Games</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 30px;">
+                    Learn about animals and conservation through fun, interactive games!
+                </p>
+                
+                <div class="games-grid">
+                    <div class="game-card">
+                        <h3>🧠 Animal Memory Match</h3>
+                        <p>Test your memory by matching endangered animals with their habitats!</p>
+                        <div class="game-area">
+                            <div id="memory-game" class="memory-grid"></div>
+                            <button class="game-btn" onclick="startMemoryGame()">Start New Game</button>
+                            <div id="memory-score"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <h3>🌍 Ecosystem Builder</h3>
+                        <p>Drag animals to their correct ecosystems to build a balanced environment!</p>
+                        <div class="game-area">
+                            <div id="ecosystem-game">
+                                <div style="margin-bottom: 20px;">
+                                    <strong>Animals to Place:</strong>
+                                    <div id="animals-to-drag">
+                                        <div class="drag-item" draggable="true" data-ecosystem="forest">🐻 Bear</div>
+                                        <div class="drag-item" draggable="true" data-ecosystem="ocean">🐋 Whale</div>
+                                        <div class="drag-item" draggable="true" data-ecosystem="desert">🦎 Lizard</div>
+                                        <div class="drag-item" draggable="true" data-ecosystem="arctic">🐧 Penguin</div>
+                                    </div>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    <div class="drop-zone" data-ecosystem="forest">
+                                        🌲 Forest
+                                        <div class="dropped-animals"></div>
+                                    </div>
+                                    <div class="drop-zone" data-ecosystem="ocean">
+                                        🌊 Ocean  
+                                        <div class="dropped-animals"></div>
+                                    </div>
+                                    <div class="drop-zone" data-ecosystem="desert">
+                                        🏜️ Desert
+                                        <div class="dropped-animals"></div>
+                                    </div>
+                                    <div class="drop-zone" data-ecosystem="arctic">
+                                        ❄️ Arctic
+                                        <div class="dropped-animals"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="game-btn" onclick="resetEcosystemGame()">Reset Game</button>
+                            <div id="ecosystem-score"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <h3>🔍 Conservation Quiz Challenge</h3>
+                        <p>Answer questions about animal conservation and become an eco-expert!</p>
+                        <div class="game-area">
+                            <div id="conservation-quiz">
+                                <div id="quiz-question"></div>
+                                <div id="quiz-options"></div>
+                                <button class="game-btn" onclick="startConservationQuiz()">Start Quiz</button>
+                                <div id="conservation-score"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="section">
+        <div class="container">
+            <div class="quiz-section">
+                <h2>🧪 Test Your Animal Knowledge!</h2>
+                <p>Challenge yourself with these fun questions about animals and their amazing abilities!</p>
+                
+                <div class="quiz-container">
+                    <div id="quiz-content">
+                        <div class="quiz-question">
+                            <h3>🐘 Ready to start your animal adventure?</h3>
+                            <p>Click the button below to begin the quiz and discover fascinating facts about the animal kingdom!</p>
+                            <button class="quiz-btn" onclick="startQuiz()">Start Animal Quiz</button>
+                        </div>
+                    </div>
+                    <div id="quiz-results" class="quiz-score" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ocean" class="section">
+        <div class="container">
+            <div class="ocean-section">
+                <h2>🌊 The Great Pacific Garbage Patch: Ocean Heroes Needed!</h2>
+                <p style="text-align: center; color: #0277bd; font-size: 1.2rem; margin-bottom: 30px;">
+                    Learn about one of the ocean's biggest challenges and how YOU can help protect marine life!
+                </p>
+                
+                <div class="ocean-content">
+                    <div class="ocean-card">
+                        <h3>🔍 What is the Great Pacific Garbage Patch?</h3>
+                        <p>The Great Pacific Garbage Patch is a massive collection of marine debris floating in the North Pacific Ocean. It's mostly made up of tiny plastic pieces that harm marine animals who mistake them for food.</p>
+                        
+                        <div class="ocean-stats">
+                            <h4>📊 Shocking Facts:</h4>
+                            <div class="stat-item">
+                                <span>Size:</span>
+                                <span>3x larger than France!</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Weight:</span>
+                                <span>80,000 metric tons</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Plastic pieces:</span>
+                                <span>1.8 trillion items</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ocean-card">
+                        <h3>🐢 How Does It Affect Marine Life?</h3>
+                        <ul style="text-align: left; margin: 15px 0;">
+                            <li><strong>Sea Turtles:</strong> Mistake plastic bags for jellyfish and eat them</li>
+                            <li><strong>Seabirds:</strong> Feed plastic to their babies, thinking it's fish</li>
+                            <li><strong>Whales & Dolphins:</strong> Get tangled in fishing nets and plastic debris</li>
+                            <li><strong>Fish:</strong> Eat microplastics that enter the food chain</li>
+                        </ul>
+                        <p><strong>Every year, over 1 million marine animals die from plastic pollution.</strong></p>
+                    </div>
+                    
+                    <div class="ocean-card">
+                        <h3>💡 How YOU Can Help Right Now!</h3>
+                        <div style="text-align: left;">
+                            <h4>🏠 At Home:</h4>
+                            <ul>
+                                <li>Use reusable water bottles and shopping bags</li>
+                                <li>Recycle plastic properly</li>
+                                <li>Choose products with less packaging</li>
+                                <li>Pick up litter when you see it</li>
+                            </ul>
+                            
+                            <h4>🌍 In Your Community:</h4>
+                            <ul>
+                                <li>Organize beach or park cleanups</li>
+                                <li>Join environmental clubs at school</li>
+                                <li>Educate friends and family</li>
+                                <li>Support ocean cleanup organizations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="ocean-card">
+                        <h3>🚀 Amazing Cleanup Technology!</h3>
+                        <p>Scientists are developing incredible solutions:</p>
+                        <ul style="text-align: left; margin: 15px 0;">
+                            <li><strong>The Ocean Cleanup:</strong> Giant floating systems that collect plastic</li>
+                            <li><strong>Plastic-Eating Bacteria:</strong> Microorganisms that break down plastic</li>
+                            <li><strong>AI-Powered Sorting:</strong> Robots that sort recyclables perfectly</li>
+                            <li><strong>Bioplastics:</strong> Eco-friendly alternatives made from plants</li>
+                        </ul>
+                        <p>The future is bright when science and conservation work together!</p>
+                    </div>
+                    
+                    <div class="ocean-card">
+                        <h3>📚 Learn More & Take Action!</h3>
+                        <div style="text-align: left;">
+                            <h4>🔗 Educational Resources:</h4>
+                            <ul>
+                                <li><a href="https://theoceancleanup.com/" target="_blank">The Ocean Cleanup Project</a></li>
+                                <li><a href="https://climatekids.nasa.gov/" target="_blank">NASA Climate Kids</a></li>
+                                <li><a href="https://www.epa.gov/education" target="_blank">EPA Environmental Education</a></li>
+                                <li><a href="https://www.noaa.gov/education" target="_blank">NOAA Ocean Education</a></li>
+                            </ul>
+                            
+                            <p style="margin-top: 20px; padding: 15px; background: #e8f5e8; border-radius: 8px; border-left: 4px solid #4CAF50;">
+                                <strong>💚 Remember:</strong> Every small action counts! When millions of kids like you make eco-friendly choices, we can create a wave of positive change for our oceans and marine life.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🦁 Scientific Animals</h3>
+                    <p>Inspiring the next generation of conservationists and animal lovers through education and adventure!</p>
+                </div>
+                <div class="footer-section">
+                    <h3>🔗 Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#news">Environmental News</a>
+                    <a href="#games">Educational Games</a>
+                    <a href="#quiz">Animal Quiz</a>
+                    <a href="#ocean">Ocean Conservation</a>
+                </div>
+                <div class="footer-section">
+                    <h3>🌍 Conservation Partners</h3>
+                    <a href="https://www.worldwildlife.org" target="_blank">World Wildlife Fund</a>
+                    <a href="https://www.nationalgeographic.org" target="_blank">National Geographic</a>
+                    <a href="https://www.oceanconservancy.org" target="_blank">Ocean Conservancy</a>
+                    <a href="https://www.nature.org" target="_blank">The Nature Conservancy</a>
+                </div>
+                <div class="footer-section">
+                    <h3>📚 Educational Resources</h3>
+                    <a href="https://kids.nationalgeographic.com" target="_blank">Nat Geo Kids</a>
+                    <a href="https://www.smithsoniankids.org" target="_blank">Smithsonian Kids</a>
+                    <a href="https://climatekids.nasa.gov" target="_blank">NASA Climate Kids</a>
+                    <a href="https://www.epa.gov/education" target="_blank">EPA Education</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px; padding-top: 30px; border-top: 1px solid #4CAF50;">
+                <p>&copy; 2024 Scientific Animals. Made with 💚 for young conservationists everywhere!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // News Management System
+        class NewsManager {
+            constructor() {
+                this.currentTopic = 'all';
+                this.newsContainer = document.getElementById('news-container');
+                this.topicButtons = document.querySelectorAll('.topic-btn');
+                this.setupEventListeners();
+                this.loadNews();
+            }
+
+            setupEventListeners() {
+                this.topicButtons.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.topicButtons.forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.currentTopic = e.target.dataset.topic;
+                        this.loadNews();
+                    });
+                });
+            }
+
+            async loadNews() {
+                this.showLoading();
+                
+                try {
+                    const response = await fetch('/api/rss');
+                    const newsData = await response.json();
+                    this.displayNews(newsData);
+                } catch (error) {
+                    console.log('RSS feed not available, showing curated content');
+                    this.showCuratedNews();
+                }
+            }
+
+            showLoading() {
+                this.newsContainer.innerHTML = `
+                    <div class="news-card">
+                        <h3>🔄 Loading ${this.currentTopic === 'all' ? 'latest' : this.currentTopic} news...</h3>
+                        <p>Fetching the most recent environmental stories from around the world!</p>
+                    </div>
+                `;
+            }
+
+            displayNews(newsData) {
+                if (!newsData || !newsData.length) {
+                    this.showCuratedNews();
+                    return;
+                }
+
+                let filteredNews = newsData;
+                if (this.currentTopic !== 'all') {
+                    filteredNews = newsData.filter(item => 
+                        item.topic && item.topic.toLowerCase() === this.currentTopic.toLowerCase()
+                    );
+                }
+
+                if (filteredNews.length === 0) {
+                    this.newsContainer.innerHTML = `
+                        <div class="news-card">
+                            <h3>📰 No ${this.currentTopic} news available right now</h3>
+                            <p>Check back soon for updates on ${this.currentTopic} topics!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const newsHTML = filteredNews.slice(0, 6).map(item => `
+                    <div class="news-card">
+                        <h3>${item.title}</h3>
+                        <div class="news-meta">
+                            ${item.pubDate ? new Date(item.pubDate).toLocaleDateString() : 'Recent'} • ${item.source || 'Environmental News'}
+                        </div>
+                        <p>${item.contentSnippet || item.description || 'Click to read more about this important environmental story.'}</p>
+                        ${item.link ? `<a href="${item.link}" target="_blank" class="news-link">Read Full Story →</a>` : ''}
+                    </div>
+                `).join('');
+
+                this.newsContainer.innerHTML = newsHTML;
+            }
+
+            showCuratedNews() {
+                const curatedContent = {
+                    all: [
+                        {
+                            title: "🐋 Whale Population Shows Signs of Recovery",
+                            description: "Marine biologists report encouraging signs as several whale species show population increases after decades of conservation efforts.",
+                            source: "Marine Conservation News",
+                            link: "https://www.nationalgeographic.org/education/"
+                        },
+                        {
+                            title: "🌿 New Forest Restoration Project Launched",
+                            description: "A groundbreaking project aims to restore 1 million acres of forest habitat, providing homes for countless animal species.",
+                            source: "Environmental Times",
+                            link: "https://kids.nationalgeographic.com/"
+                        },
+                        {
+                            title: "🔬 Young Scientists Discover New Species",
+                            description: "A team of teenage researchers has identified a new butterfly species, highlighting the importance of youth involvement in conservation.",
+                            source: "Science Today",
+                            link: "https://www.smithsoniankids.org/"
+                        }
+                    ],
+                    oceans: [
+                        {
+                            title: "🌊 Ocean Cleanup Technology Breakthrough",
+                            description: "New technology successfully removes plastic waste from ocean currents, bringing hope for cleaner seas.",
+                            source: "Ocean Conservation Report",
+                            link: "https://theoceancleanup.com/"
+                        },
+                        {
+                            title: "🐢 Sea Turtle Nesting Sites Protected",
+                            description: "Conservation groups establish new protected areas for critically important sea turtle nesting beaches.",
+                            source: "Marine Life News",
+                            link: "https://www.oceanconservancy.org/"
+                        }
+                    ],
+                    wildlife: [
+                        {
+                            title: "🦁 Big Cat Population Stabilizes",
+                            description: "After years of decline, lion and tiger populations show signs of stabilization thanks to conservation efforts.",
+                            source: "Wildlife Conservation Daily",
+                            link: "https://www.worldwildlife.org/"
+                        },
+                        {
+                            title: "🦅 Eagle Species Removed from Endangered List",
+                            description: "Successful conservation programs lead to the recovery of bald eagle populations across North America.",
+                            source: "Conservation Success Stories",
+                            link: "https://www.nature.org/"
+                        }
+                    ],
+                    forests: [
+                        {
+                            title: "🌲 Ancient Forest Ecosystem Rediscovered",
+                            description: "Scientists find a pristine forest ecosystem that has remained unchanged for thousands of years.",
+                            source: "Forest Research Journal",
+                            link: "https://kids.nationalgeographic.com/"
+                        }
+                    ],
+                    climate: [
+                        {
+                            title: "🌡️ Youth Climate Action Shows Impact",
+                            description: "Young environmental activists worldwide are making measurable differences in climate action initiatives.",
+                            source: "Climate Action News",
+                            link: "https://climatekids.nasa.gov/"
+                        }
+                    ],
+                    education: [
+                        {
+                            title: "📚 New Environmental Education Program Launches",
+                            description: "Schools across the country adopt innovative programs that teach students about conservation through hands-on experience.",
+                            source: "Education Environmental Today",
+                            link: "https://www.epa.gov/education"
+                        }
+                    ]
+                };
+
+                const topicNews = curatedContent[this.currentTopic] || curatedContent.all;
+                const newsHTML = topicNews.map(item => `
+                    <div class="news-card">
+                        <h3>${item.title}</h3>
+                        <div class="news-meta">Recently • ${item.source}</div>
+                        <p>${item.description}</p>
+                        <a href="${item.link}" target="_blank" class="news-link">Learn More →</a>
+                    </div>
+                `).join('');
+
+                this.newsContainer.innerHTML = newsHTML;
+            }
+        }
+
+        // Quiz System
+        const quizQuestions = [
+            {
+                question: "Which animal is known for having the largest brain of any animal?",
+                options: ["Elephant", "Sperm Whale", "Dolphin", "Gorilla"],
+                correct: 1,
+                explanation: "Sperm whales have the largest brain of any animal on Earth, weighing up to 17 pounds!"
+            },
+            {
+                question: "How do honeybees communicate the location of flowers to other bees?",
+                options: ["By making sounds", "By dancing", "By leaving scent trails", "By changing colors"],
+                correct: 1,
+                explanation: "Honeybees perform a 'waggle dance' to tell other bees the direction and distance to flowers!"
+            },
+            {
+                question: "What makes a poison dart frog poisonous?",
+                options: ["Their bright colors", "Their diet of toxic ants", "Their saliva", "Their skin texture"],
+                correct: 1,
+                explanation: "Poison dart frogs get their toxicity from eating toxic ants and other insects in their diet!"
+            },
+            {
+                question: "Which sense do sharks rely on most to hunt?",
+                options: ["Sight", "Hearing", "Electroreception", "Taste"],
+                correct: 2,
+                explanation: "Sharks can detect electrical fields from other animals' heartbeats and muscle movements!"
+            },
+            {
+                question: "What percentage of Earth's wildlife has been lost in the last 50 years?",
+                options: ["25%", "45%", "68%", "15%"],
+                correct: 2,
+                explanation: "Scientists estimate that 68% of wildlife populations have declined since 1970, showing the urgent need for conservation!"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                showQuizResults();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestionIndex];
+            const quizContent = document.getElementById('quiz-content');
+            
+            quizContent.innerHTML = `
+                <div class="quiz-question">
+                    <h3>Question ${currentQuestionIndex + 1} of ${quizQuestions.length}</h3>
+                    <p style="font-size: 1.2rem; margin: 20px 0;">${question.question}</p>
+                    <div class="quiz-options">
+                        ${question.options.map((option, index) => `
+                            <div class="quiz-option" onclick="selectAnswer(${index})">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            answered = false;
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const question = quizQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            if (selectedIndex === question.correct) {
+                score++;
+            }
+
+            // Show explanation
+            const quizContent = document.getElementById('quiz-content');
+            quizContent.innerHTML += `
+                <div style="margin-top: 20px; padding: 20px; background: #e8f5e8; border-radius: 10px;">
+                    <p><strong>💡 Did you know?</strong> ${question.explanation}</p>
+                    <button class="quiz-btn" onclick="nextQuestion()" style="margin-top: 15px;">
+                        ${currentQuestionIndex + 1 < quizQuestions.length ? 'Next Question' : 'See Results'} →
+                    </button>
+                </div>
+            `;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showQuizResults() {
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            let message = "";
+            let emoji = "";
+
+            if (percentage >= 80) {
+                message = "Amazing! You're a true animal expert! 🌟";
+                emoji = "🏆";
+            } else if (percentage >= 60) {
+                message = "Great job! You know a lot about animals! 🎉";
+                emoji = "🥇";
+            } else if (percentage >= 40) {
+                message = "Good effort! Keep learning about animals! 📚";
+                emoji = "🥈";
+            } else {
+                message = "Keep exploring! There's so much to discover! 🔍";
+                emoji = "🌱";
+            }
+
+            document.getElementById('quiz-content').innerHTML = `
+                <div class="quiz-question">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">${emoji}</div>
+                    <h3>Quiz Complete!</h3>
+                    <div class="quiz-score">You scored ${score} out of ${quizQuestions.length} (${percentage}%)</div>
+                    <p style="font-size: 1.2rem; margin: 20px 0;">${message}</p>
+                    <button class="quiz-btn" onclick="startQuiz()">Take Quiz Again</button>
+                </div>
+            `;
+        }
+
+        // Memory Game
+        const memoryAnimals = ['🐘', '🦁', '🐯', '🐼', '🦒', '🦏', '🐨', '🦘'];
+        let memoryCards = [];
+        let flippedCards = [];
+        let memoryScore = 0;
+        let memoryMoves = 0;
+
+        function startMemoryGame() {
+            const gameGrid = document.getElementById('memory-game');
+            const animals = [...memoryAnimals, ...memoryAnimals];
+            animals.sort(() => Math.random() - 0.5);
+            
+            memoryCards = animals;
+            flippedCards = [];
+            memoryScore = 0;
+            memoryMoves = 0;
+            
+            gameGrid.innerHTML = animals.map((animal, index) => `
+                <div class="memory-card" onclick="flipCard(${index})">
+                    ?
+                </div>
+            `).join('');
+            
+            document.getElementById('memory-score').innerHTML = `
+                <p>Moves: ${memoryMoves} | Pairs Found: ${memoryScore}/8</p>
+            `;
+        }
+
+        function flipCard(index) {
+            if (flippedCards.length >= 2 || flippedCards.includes(index)) return;
+            
+            const cards = document.querySelectorAll('.memory-card');
+            cards[index].textContent = memoryCards[index];
+            cards[index].classList.add('flipped');
+            flippedCards.push(index);
+            
+            if (flippedCards.length === 2) {
+                memoryMoves++;
+                setTimeout(checkMatch, 1000);
+            }
+        }
+
+        function checkMatch() {
+            const cards = document.querySelectorAll('.memory-card');
+            const [first, second] = flippedCards;
+            
+            if (memoryCards[first] === memoryCards[second]) {
+                cards[first].classList.add('matched');
+                cards[second].classList.add('matched');
+                memoryScore++;
+                
+                if (memoryScore === 8) {
+                    setTimeout(() => {
+                        alert(`🎉 Congratulations! You completed the game in ${memoryMoves} moves!`);
+                    }, 500);
+                }
+            } else {
+                cards[first].textContent = '?';
+                cards[second].textContent = '?';
+                cards[first].classList.remove('flipped');
+                cards[second].classList.remove('flipped');
+            }
+            
+            flippedCards = [];
+            document.getElementById('memory-score').innerHTML = `
+                <p>Moves: ${memoryMoves} | Pairs Found: ${memoryScore}/8</p>
+            `;
+        }
+
+        // Ecosystem Game
+        function setupEcosystemGame() {
+            const draggableItems = document.querySelectorAll('.drag-item');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            
+            draggableItems.forEach(item => {
+                item.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', e.target.dataset.ecosystem);
+                    e.dataTransfer.setData('text/html', e.target.outerHTML);
+                });
+            });
+            
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+                
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+                
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    
+                    const animalEcosystem = e.dataTransfer.getData('text/plain');
+                    const zoneEcosystem = zone.dataset.ecosystem;
+                    const animalHTML = e.dataTransfer.getData('text/html');
+                    
+                    if (animalEcosystem === zoneEcosystem) {
+                        const droppedContainer = zone.querySelector('.dropped-animals');
+                        droppedContainer.innerHTML += `<div style="margin: 5px; padding: 5px; background: #c8e6c9; border-radius: 5px;">${animalHTML.match(/>([^<]+)</)[1]}</div>`;
+                        
+                        // Remove from original container
+                        const originalItem = document.querySelector(`[data-ecosystem="${animalEcosystem}"]`);
+                        if (originalItem) {
+                            originalItem.remove();
+                        }
+                        
+                        checkEcosystemComplete();
+                    } else {
+                        zone.style.background = '#ffcdd2';
+                        setTimeout(() => {
+                            zone.style.background = '';
+                        }, 1000);
+                    }
+                });
+            });
+        }
+
+        function checkEcosystemComplete() {
+            const remainingAnimals = document.querySelectorAll('#animals-to-drag .drag-item');
+            if (remainingAnimals.length === 0) {
+                document.getElementById('ecosystem-score').innerHTML = `
+                    <p style="color: #4CAF50; font-weight: bold;">🎉 Perfect! You've built balanced ecosystems!</p>
+                `;
+            }
+        }
+
+        function resetEcosystemGame() {
+            document.getElementById('animals-to-drag').innerHTML = `
+                <div class="drag-item" draggable="true" data-ecosystem="forest">🐻 Bear</div>
+                <div class="drag-item" draggable="true" data-ecosystem="ocean">🐋 Whale</div>
+                <div class="drag-item" draggable="true" data-ecosystem="desert">🦎 Lizard</div>
+                <div class="drag-item" draggable="true" data-ecosystem="arctic">🐧 Penguin</div>
+            `;
+            
+            document.querySelectorAll('.dropped-animals').forEach(container => {
+                container.innerHTML = '';
+            });
+            
+            document.getElementById('ecosystem-score').innerHTML = '';
+            setupEcosystemGame();
+        }
+
+        // Conservation Quiz
+        const conservationQuestions = [
+            {
+                question: "What is the main cause of habitat loss for animals?",
+                options: ["Climate change", "Deforestation", "Pollution", "Hunting"],
+                correct: 1,
+                explanation: "Deforestation for agriculture and development is the leading cause of habitat loss worldwide."
+            },
+            {
+                question: "How many species go extinct every day due to human activities?",
+                options: ["10-50", "100-200", "150-300", "500-1000"],
+                correct: 2,
+                explanation: "Scientists estimate that 150-300 species go extinct daily, mainly due to habitat destruction."
+            },
+            {
+                question: "What percentage of the world's coral reefs are threatened?",
+                options: ["25%", "50%", "75%", "90%"],
+                correct: 2,
+                explanation: "About 75% of coral reefs are threatened by climate change, pollution, and other human activities."
+            }
+        ];
+
+        let conservationIndex = 0;
+        let conservationScore = 0;
+
+        function startConservationQuiz() {
+            conservationIndex = 0;
+            conservationScore = 0;
+            showConservationQuestion();
+        }
+
+        function showConservationQuestion() {
+            if (conservationIndex >= conservationQuestions.length) {
+                showConservationResults();
+                return;
+            }
+
+            const question = conservationQuestions[conservationIndex];
+            document.getElementById('quiz-question').innerHTML = `
+                <h4>Conservation Question ${conservationIndex + 1}</h4>
+                <p>${question.question}</p>
+            `;
+            
+            document.getElementById('quiz-options').innerHTML = question.options.map((option, index) => `
+                <button class="quiz-option" onclick="answerConservationQuestion(${index})">${option}</button>
+            `).join('');
+        }
+
+        function answerConservationQuestion(selectedIndex) {
+            const question = conservationQuestions[conservationIndex];
+            
+            if (selectedIndex === question.correct) {
+                conservationScore++;
+            }
+            
+            document.getElementById('quiz-options').innerHTML = `
+                <div style="padding: 15px; background: #e8f5e8; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Answer:</strong> ${question.options[question.correct]}</p>
+                    <p>${question.explanation}</p>
+                    <button class="game-btn" onclick="nextConservationQuestion()" style="margin-top: 10px;">
+                        ${conservationIndex + 1 < conservationQuestions.length ? 'Next Question' : 'See Results'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function nextConservationQuestion() {
+            conservationIndex++;
+            showConservationQuestion();
+        }
+
+        function showConservationResults() {
+            const percentage = Math.round((conservationScore / conservationQuestions.length) * 100);
+            document.getElementById('quiz-question').innerHTML = `
+                <h4>Conservation Quiz Complete!</h4>
+                <p>You scored ${conservationScore}/${conservationQuestions.length} (${percentage}%)</p>
+            `;
+            
+            document.getElementById('quiz-options').innerHTML = `
+                <button class="game-btn" onclick="startConservationQuiz()">Try Again</button>
+            `;
+            
+            document.getElementById('conservation-score').innerHTML = `
+                <p style="color: #4CAF50; font-weight: bold;">
+                    ${percentage >= 70 ? '🌟 Excellent conservation knowledge!' : '📚 Keep learning about conservation!'}
+                </p>
+            `;
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            new NewsManager();
+            setupEcosystemGame();
+            
+            // Initialize memory game
+            startMemoryGame();
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conservation Heroes Gallery | Scientific Animals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        /* Header - Smithsonian Style */
+        .site-header {
+            background: #1a365d;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .institute-tagline {
+            font-size: 0.9em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        /* Gallery Header */
+        .gallery-header {
+            background: linear-gradient(135deg, #2c5f7a 0%, #1a365d 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .gallery-title {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gallery-subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Breadcrumb Navigation */
+        .breadcrumb {
+            background: white;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            font-size: 0.9em;
+            color: #64748b;
+        }
+
+        .breadcrumb a {
+            color: #1a365d;
+            text-decoration: none;
+        }
+
+        /* Gallery Style Sections */
+        .gallery-section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin: 40px 0;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #1a365d, #2c5f7a);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .section-description {
+            font-size: 1.1em;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .section-content {
+            padding: 40px;
+        }
+
+        /* Interactive Controls */
+        .gallery-controls {
+            background: #f1f5f9;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .controls-title {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #1a365d;
+            font-weight: bold;
+        }
+
+        .continent-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid #1a365d;
+            background: white;
+            color: #1a365d;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover {
+            background: #1a365d;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.3);
+        }
+
+        .filter-btn.active {
+            background: #1a365d;
+            color: white;
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.3);
+        }
+
+        .filter-icon {
+            font-size: 1.2em;
+        }
+
+        /* Hero Cards - Museum Specimen Style */
+        .heroes-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .hero-specimen {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .hero-specimen:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .specimen-header {
+            height: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specimen-header.africa {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+        }
+
+        .specimen-header.asia {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+        }
+
+        .specimen-header.europe {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+
+        .specimen-header.north-america {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+        }
+
+        .specimen-header.south-america {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+        }
+
+        .specimen-header.oceania {
+            background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+        }
+
+        .specimen-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .continent-flag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.8em;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .specimen-content {
+            padding: 25px;
+        }
+
+        .specimen-title {
+            font-size: 1.4em;
+            color: #1a365d;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .specimen-location {
+            color: #64748b;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .specimen-details {
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .detail-label {
+            color: #1a365d;
+            font-weight: bold;
+        }
+
+        .specimen-quote {
+            background: #f8fafc;
+            border-left: 4px solid #1a365d;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #475569;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Resource Links - Museum Style */
+        .specimen-resources {
+            border-top: 1px solid #e2e8f0;
+            padding: 20px 25px;
+            background: #f8fafc;
+        }
+
+        .resources-title {
+            font-size: 0.9em;
+            color: #64748b;
+            margin-bottom: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: #1a365d;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            background: #2c5f7a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.3);
+        }
+
+        /* Hidden specimens for filtering */
+        .hero-specimen.hidden {
+            display: none;
+        }
+
+        /* Educational Info Box */
+        .educational-note {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .educational-note h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .educational-note p {
+            color: #92400e;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: #1a365d;
+            color: white;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .footer-content p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .nav-menu {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .gallery-title {
+                font-size: 2.5em;
+            }
+
+            .heroes-gallery {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .continent-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                min-width: 200px;
+                justify-content: center;
+            }
+        }
+
+        /* Animation for loading */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-specimen {
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .hero-specimen:nth-child(1) { animation-delay: 0.1s; }
+        .hero-specimen:nth-child(2) { animation-delay: 0.2s; }
+        .hero-specimen:nth-child(3) { animation-delay: 0.3s; }
+        .hero-specimen:nth-child(4) { animation-delay: 0.4s; }
+        .hero-specimen:nth-child(5) { animation-delay: 0.5s; }
+        .hero-specimen:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Site Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div>
+                <div class="logo">Scientific Animals</div>
+                <div class="institute-tagline">Protecting Wildlife Through Education & Research</div>
+            </div>
+            <nav class="nav-menu">
+                <a href="/">Home</a>
+                <a href="/galleries">Galleries</a>
+                <a href="/research">Research</a>
+                <a href="/education">Education</a>
+                <a href="/visit">Visit</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="/">Home</a> > <a href="/galleries">Galleries</a> > Conservation Heroes Gallery
+        </div>
+    </div>
+
+    <!-- Gallery Header -->
+    <div class="gallery-header">
+        <h1 class="gallery-title">Conservation Heroes Gallery</h1>
+        <p class="gallery-subtitle">Meet the coolest people on Earth who spend their lives saving animals and protecting nature! These heroes come from all over the world and do amazing things to help our planet.</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Introduction Gallery -->
+        <div class="gallery-section">
+            <div class="section-header">
+                <h2 class="section-title">About This Gallery</h2>
+                <p class="section-description">These amazing people come from every place you can imagine - Africa, Asia, Europe, and everywhere else! They do super cool things like planting millions of trees, saving baby animals, and fighting to protect forests. Some of them are kids just like you who decided to change the world!</p>
+            </div>
+            
+            <div class="section-content">
+                <div class="educational-note">
+                    <h4>🌟 Super Cool Fact!</h4>
+                    <p>Guess what? Almost HALF of the world's best conservation groups were started by kids under 18! That means you could start saving the world right now - you don't have to wait until you're a grown-up!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Gallery Controls -->
+        <div class="gallery-controls">
+            <h3 class="controls-title">Pick a Continent to Explore!</h3>
+            <div class="continent-filters">
+                <button class="filter-btn active" data-continent="all">
+                    <span class="filter-icon">🌍</span>
+                    <span>All Continents</span>
+                </button>
+                <button class="filter-btn" data-continent="africa">
+                    <span class="filter-icon">🦁</span>
+                    <span>Africa</span>
+                </button>
+                <button class="filter-btn" data-continent="asia">
+                    <span class="filter-icon">🐼</span>
+                    <span>Asia</span>
+                </button>
+                <button class="filter-btn" data-continent="europe">
+                    <span class="filter-icon">🌲</span>
+                    <span>Europe</span>
+                </button>
+                <button class="filter-btn" data-continent="north-america">
+                    <span class="filter-icon">🦅</span>
+                    <span>North America</span>
+                </button>
+                <button class="filter-btn" data-continent="south-america">
+                    <span class="filter-icon">🦜</span>
+                    <span>South America</span>
+                </button>
+                <button class="filter-btn" data-continent="oceania">
+                    <span class="filter-icon">🐨</span>
+                    <span>Oceania</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Heroes Gallery -->
+        <div class="heroes-gallery" id="heroes-gallery">
+            <!-- Africa -->
+            <div class="hero-specimen" data-continent="africa">
+                <div class="specimen-header africa">
+                    <div class="specimen-icon">🌳</div>
+                    <div class="continent-flag">🇰🇪</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Wangari Maathai</h3>
+                    <div class="specimen-location">Kenya, Africa</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">When she was a kid:</span> Wangari grew up in rural Kenya and loved climbing trees and learning about plants from her mom</div>
+                        <div class="detail-item"><span class="detail-label">How she became a hero:</span> She studied hard, went to college in America, then came back to help women in her village</div>
+                        <div class="detail-item"><span class="detail-label">What she did:</span> Planted over 30 MILLION trees! That's like planting a tree for every person in California!</div>
+                        <div class="detail-item"><span class="detail-label">Super cool award:</span> She was the first African woman EVER to win the Nobel Peace Prize!</div>
+                    </div>
+                    <div class="specimen-quote">
+                        "It's the little things citizens do that will make the difference."
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Her!</div>
+                    <div class="resource-links">
+                        <a href="https://www.greenbeltmovement.org/" target="_blank" class="resource-link">
+                            🌱 Green Belt Movement
+                        </a>
+                        <a href="https://www.nobelprize.org/prizes/peace/2004/maathai/facts/" target="_blank" class="resource-link">
+                            🏆 Nobel Prize Biography
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-specimen" data-continent="africa">
+                <div class="specimen-header africa">
+                    <div class="specimen-icon">♻️</div>
+                    <div class="continent-flag">🇬🇲</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Isatou Ceesay</h3>
+                    <div class="specimen-location">Gambia, Africa</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">When she was young:</span> Isatou was just a regular girl in her village, but she noticed that plastic bags were everywhere and animals were dying from eating them</div>
+                        <div class="detail-item"><span class="detail-label">Her bright idea:</span> "What if we could turn this trash into something beautiful?" So she learned to crochet plastic into purses!</div>
+                        <div class="detail-item"><span class="detail-label">How it grew:</span> She taught her friends, then they taught more women, and now it's happening all over West Africa</div>
+                        <div class="detail-item"><span class="detail-label">Why it matters:</span> She turned trash into treasure AND helped save the environment!</div>
+                    </div>
+                    <div class="specimen-quote">
+                        "We washed the bags, dried them, cut them into strips, and crocheted them into bags. We never gave up, knowing we were doing it for a good cause."
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Her!</div>
+                    <div class="resource-links">
+                        <a href="https://oneplasticbag.com/" target="_blank" class="resource-link">
+                            ♻️ One Plastic Bag Project
+                        </a>
+                        <a href="https://www.lifegate.com/queen-of-recycling-isatou-ceesay-fights-plastic-pollution-in-the-gambia" target="_blank" class="resource-link">
+                            👑 Queen of Recycling Story
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-specimen" data-continent="africa">
+                <div class="specimen-header africa">
+                    <div class="specimen-icon">🦍</div>
+                    <div class="continent-flag">🇹🇿</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Jane Goodall</h3>
+                    <div class="specimen-location">Research Site: Tanzania, Africa</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">When she was little:</span> Jane LOVED animals! At age 4, she hid in a chicken coop for hours just to see how a hen laid an egg</div>
+                        <div class="detail-item"><span class="detail-label">Her big dream:</span> After reading Tarzan books, she dreamed of going to Africa to live with animals (and she actually did it!)</div>
+                        <div class="detail-item"><span class="detail-label">How she got there:</span> She saved money working as a waitress, then sailed to Africa when she was 23</div>
+                        <div class="detail-item"><span class="detail-label">Mind-blowing discovery:</span> She found out that chimps use tools, have feelings, and are like us in many ways</div>
+                        <div class="detail-item"><span class="detail-label">For kids today:</span> She started Roots & Shoots so kids everywhere can help animals and nature</div>
+                    </div>
+                    <div class="specimen-quote">
+                        "What you do makes a difference, and you have to decide what kind of difference you want to make."
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Her!</div>
+                    <div class="resource-links">
+                        <a href="https://www.janegoodall.org/" target="_blank" class="resource-link">
+                            🦍 Jane Goodall Institute
+                        </a>
+                        <a href="https://www.rootsandshoots.org/" target="_blank" class="resource-link">
+                            🌱 Roots & Shoots Program
+                        </a>
+                        <a href="https://www.natgeokids.com/uk/discover/animals/general-animals/jane-goodall-interview/" target="_blank" class="resource-link">
+                            👧 Kids Interview
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asia -->
+            <div class="hero-specimen" data-continent="asia">
+                <div class="specimen-header asia">
+                    <div class="specimen-icon">🌾</div>
+                    <div class="continent-flag">🇮🇳</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Vandana Shiva</h3>
+                    <div class="specimen-location">India, Asia</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">As a kid:</span> Vandana grew up in the mountains of India where her mom taught her that every plant and animal is connected</div>
+                        <div class="detail-item"><span class="detail-label">What made her care:</span> She saw how big companies were making farmers use chemicals that hurt the soil and made people sick</div>
+                        <div class="detail-item"><span class="detail-label">Her mission:</span> She collects and saves over 5,000 different kinds of plant seeds like a nature superhero!</div>
+                        <div class="detail-item"><span class="detail-label">Why that's important:</span> She helps farmers grow healthy food without harmful chemicals</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Him!</div>
+                    <div class="resource-links">
+                        <a href="https://www.navdanya.org/" target="_blank" class="resource-link">
+                            🌾 Navdanya Foundation
+                        </a>
+                        <a href="https://www.britannica.com/biography/Vandana-Shiva" target="_blank" class="resource-link">
+                            📚 Biography
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-specimen" data-continent="asia">
+                <div class="specimen-header asia">
+                    <div class="specimen-icon">🌳</div>
+                    <div class="continent-flag">🇮🇳</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Saalumarada Thimmakka</h3>
+                    <div class="specimen-location">India, Asia</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">Her story:</span> Thimmakka couldn't read or write, but she and her husband decided they wanted to leave something beautiful for the world</div>
+                        <div class="detail-item"><span class="detail-label">How they started:</span> They began by planting just a few banyan trees along the road to their village</div>
+                        <div class="detail-item"><span class="detail-label">What happened:</span> They kept planting every year and took care of over 8,000 trees like they were their own children!</div>
+                        <div class="detail-item"><span class="detail-label">Her nickname:</span> Everyone in India calls her the "Mother of Trees" because she loves them so much</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Research Resources</div>
+                    <div class="resource-links">
+                        <a href="https://www.unep.org/news-and-stories/story/tree-mother-india" target="_blank" class="resource-link">
+                            🌳 UN Environment Feature
+                        </a>
+                        <a href="https://www.bbc.com/news/world-asia-india-37468594" target="_blank" class="resource-link">
+                            📺 BBC Documentary
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Europe -->
+            <div class="hero-specimen" data-continent="europe">
+                <div class="specimen-header europe">
+                    <div class="specimen-icon">🌍</div>
+                    <div class="continent-flag">🇸🇪</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Greta Thunberg</h3>
+                    <div class="specimen-location">Sweden, Europe</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">When she was your age:</span> Greta was a quiet kid who worried A LOT about climate change after learning about it in school</div>
+                        <div class="detail-item"><span class="detail-label">Her brave decision:</span> At age 15, she decided to skip school every Friday and sit outside the Swedish Parliament with a sign</div>
+                        <div class="detail-item"><span class="detail-label">What happened next:</span> Kids all over the world saw her and said "I want to do that too!" Now millions of kids join her strikes!</div>
+                        <div class="detail-item"><span class="detail-label">The coolest part:</span> She proved that one kid with a sign can change the whole world</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Research Resources</div>
+                    <div class="resource-links">
+                        <a href="https://fridaysforfuture.org/" target="_blank" class="resource-link">
+                            🌍 Fridays for Future
+                        </a>
+                        <a href="https://kids.britannica.com/students/article/Greta-Thunberg/633751" target="_blank" class="resource-link">
+                            👧 Kids Biography
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-specimen" data-continent="europe">
+                <div class="specimen-header europe">
+                    <div class="specimen-icon">🎥</div>
+                    <div class="continent-flag">🇬🇧</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">David Attenborough</h3>
+                    <div class="specimen-location">United Kingdom, Europe</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">As a little boy:</span> David collected rocks, bird eggs, and butterflies. His room was like a mini natural history museum!</div>
+                        <div class="detail-item"><span class="detail-label">His first job:</span> When he was 26, he got a job at the BBC and convinced them to let him make shows about animals</div>
+                        <div class="detail-item"><span class="detail-label">What he does:</span> He makes the most amazing animal movies and TV shows that make millions of people love nature</div>
+                        <div class="detail-item"><span class="detail-label">How long:</span> He's been filming animals for over 70 years - that's older than your grandparents!</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Research Resources</div>
+                    <div class="resource-links">
+                        <a href="https://www.bbc.co.uk/programmes/profiles/1ckbcx2x6ymp8rq0k1t8qjp/sir-david-attenborough" target="_blank" class="resource-link">
+                            📺 BBC Profile
+                        </a>
+                        <a href="https://kids.nationalgeographic.com/explore/nature/david-attenborough/" target="_blank" class="resource-link">
+                            🐅 Kids Biography
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North America -->
+            <div class="hero-specimen" data-continent="north-america">
+                <div class="specimen-header north-america">
+                    <div class="specimen-icon">🦅</div>
+                    <div class="continent-flag">🇺🇸</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Rachel Carson</h3>
+                    <div class="specimen-location">United States, North America</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">When she was little:</span> Rachel spent hours exploring the woods and fields near her home, and she loved to write stories about what she found</div>
+                        <div class="detail-item"><span class="detail-label">Her big moment:</span> She noticed that birds were disappearing and figured out it was because of dangerous chemicals called pesticides</div>
+                        <div class="detail-item"><span class="detail-label">What she did:</span> She wrote a famous book called "Silent Spring" that explained why the chemicals were so dangerous</div>
+                        <div class="detail-item"><span class="detail-label">Amazing result:</span> Her book helped get the bad chemicals banned and saved tons of birds!</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Her!</div>
+                    <div class="resource-links">
+                        <a href="https://rachelcarsoncouncil.org/" target="_blank" class="resource-link">
+                            🦅 Rachel Carson Council
+                        </a>
+                        <a href="https://kids.britannica.com/students/article/Rachel-Carson/274142" target="_blank" class="resource-link">
+                            📚 Kids Biography
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-specimen" data-continent="north-america">
+                <div class="specimen-header north-america">
+                    <div class="specimen-icon">🌊</div>
+                    <div class="continent-flag">🇺🇸</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Sylvia Earle</h3>
+                    <div class="specimen-location">United States, North America</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">As a kid:</span> Sylvia fell in love with the ocean at age 3 when a wave knocked her down - instead of being scared, she thought it was awesome!</div>
+                        <div class="detail-item"><span class="detail-label">Growing up:</span> She spent every moment she could in the water, learning to dive and studying sea creatures</div>
+                        <div class="detail-item"><span class="detail-label">Her adventures:</span> She explores the deep, deep ocean where hardly anyone has ever been - like being an astronaut underwater!</div>
+                        <div class="detail-item"><span class="detail-label">First woman ever:</span> To be the top ocean scientist for the whole United States government</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Her!</div>
+                    <div class="resource-links">
+                        <a href="https://missionblue.org/" target="_blank" class="resource-link">
+                            🌊 Mission Blue
+                        </a>
+                        <a href="https://www.nationalgeographic.org/society/explorers/sylvia-earle/" target="_blank" class="resource-link">
+                            🐠 National Geographic Explorer
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- South America -->
+            <div class="hero-specimen" data-continent="south-america">
+                <div class="specimen-header south-america">
+                    <div class="specimen-icon">🌲</div>
+                    <div class="continent-flag">🇧🇷</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Chico Mendes</h3>
+                    <div class="specimen-location">Brazil, South America</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">Growing up:</span> Chico lived in the Amazon rainforest and learned from his dad how to get rubber from trees without hurting them</div>
+                        <div class="detail-item"><span class="detail-label">What he saw:</span> Big companies started cutting down huge parts of the forest, destroying the homes of animals and people</div>
+                        <div class="detail-item"><span class="detail-label">His brave fight:</span> He organized peaceful protests to stop the forest from being destroyed, even when it was dangerous</div>
+                        <div class="detail-item"><span class="detail-label">His legacy:</span> Because of his sacrifice, there are now huge protected areas of rainforest that nobody can cut down</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Him!</div>
+                    <div class="resource-links">
+                        <a href="https://www.worldwildlife.org/stories/chico-mendes-the-legacy-of-a-forest-defender" target="_blank" class="resource-link">
+                            🌲 WWF Legacy Story
+                        </a>
+                        <a href="https://www.rainforest-alliance.org/articles/chico-mendes-rainforest-defender/" target="_blank" class="resource-link">
+                            🌳 Rainforest Alliance
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-specimen" data-continent="south-america">
+                <div class="specimen-header south-america">
+                    <div class="specimen-icon">🦋</div>
+                    <div class="continent-flag">🇧🇷</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Marina Silva</h3>
+                    <div class="specimen-location">Brazil, South America</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">Her tough start:</span> Marina grew up super poor in the Amazon and couldn't even go to school until she was 16 because she had to work</div>
+                        <div class="detail-item"><span class="detail-label">How she learned:</span> She taught herself to read and became passionate about protecting the forest where she grew up</div>
+                        <div class="detail-item"><span class="detail-label">Her big job:</span> She became Brazil's Environment Minister - like being the boss of protecting nature for the whole country!</div>
+                        <div class="detail-item"><span class="detail-label">Amazing result:</span> She helped cut down Amazon deforestation by 60% - that's more than half!</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Her!</div>
+                    <div class="resource-links">
+                        <a href="https://www.unep.org/champions-earth/lifetime-achievement/marina-silva" target="_blank" class="resource-link">
+                            🌎 UN Environment Champion
+                        </a>
+                        <a href="https://www.globalforestwatch.org/blog/people/marina-silva-forest-defender/" target="_blank" class="resource-link">
+                            🌲 Forest Defender Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oceania -->
+            <div class="hero-specimen" data-continent="oceania">
+                <div class="specimen-header oceania">
+                    <div class="specimen-icon">🐨</div>
+                    <div class="continent-flag">🇦🇺</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Tim Flannery</h3>
+                    <div class="specimen-location">Australia, Oceania</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">As a boy:</span> Tim was obsessed with collecting things - rocks, fossils, and especially bones of weird animals nobody had seen before</div>
+                        <div class="detail-item"><span class="detail-label">His adventures:</span> He explores remote jungles and mountains looking for new animals, like a real-life Pokemon hunter!</div>
+                        <div class="detail-item"><span class="detail-label">Cool discoveries:</span> He found over 30 new types of animals that nobody knew existed - and he got to name them!</div>
+                        <div class="detail-item"><span class="detail-label">His mission now:</span> Warning people about climate change and how to save animals from getting too hot</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Him!</div>
+                    <div class="resource-links">
+                        <a href="https://www.climatecouncil.org.au/tim-flannery/" target="_blank" class="resource-link">
+                            🌡️ Climate Council
+                        </a>
+                        <a href="https://australian.museum/about/history/staff-profiles/tim-flannery/" target="_blank" class="resource-link">
+                            🦘 Australian Museum
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-specimen" data-continent="oceania">
+                <div class="specimen-header oceania">
+                    <div class="specimen-icon">🌺</div>
+                    <div class="continent-flag">🇳🇿</div>
+                </div>
+                <div class="specimen-content">
+                    <h3 class="specimen-title">Dame Anne Salmond</h3>
+                    <div class="specimen-location">New Zealand, Oceania</div>
+                    <div class="specimen-details">
+                        <div class="detail-item"><span class="detail-label">Growing up in New Zealand:</span> Anne learned from Māori elders that rivers, forests, and mountains are like living family members that need to be respected</div>
+                        <div class="detail-item"><span class="detail-label">Her big idea:</span> She realized that nature should have the same legal rights that people do - like the right not to be poisoned or destroyed</div>
+                        <div class="detail-item"><span class="detail-label">Historic achievement:</span> She helped make the Whanganui River become a "legal person" with its own rights!</div>
+                        <div class="detail-item"><span class="detail-label">Why that's amazing:</span> Now if someone tries to pollute the river, it's like hurting a real person - and that's against the law!</div>
+                    </div>
+                </div>
+                <div class="specimen-resources">
+                    <div class="resources-title">Learn More About Her!</div>
+                    <div class="resource-links">
+                        <a href="https://www.parliament.nz/en/get-involved/features/innovative-bill-protects-whanganui-river-with-legal-personhood/" target="_blank" class="resource-link">
+                            🏛️ Parliament Story
+                        </a>
+                        <a href="https://www.teara.govt.nz/en/biographies/5s3/salmond-anne" target="_blank" class="resource-link">
+                            📚 NZ Encyclopedia
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <h3>Scientific Animals</h3>
+            <p>Dedicated to protecting wildlife through education, research, and conservation action.<br>
+            Together, we can make a difference for our planet's future.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Continent filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const heroSpecimens = document.querySelectorAll('.hero-specimen');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Get selected continent
+                    const selectedContinent = this.getAttribute('data-continent');
+                    
+                    // Filter specimens
+                    heroSpecimens.forEach(specimen => {
+                        if (selectedContinent === 'all') {
+                            specimen.classList.remove('hidden');
+                        } else {
+                            if (specimen.getAttribute('data-continent') === selectedContinent) {
+                                specimen.classList.remove('hidden');
+                            } else {
+                                specimen.classList.add('hidden');
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
